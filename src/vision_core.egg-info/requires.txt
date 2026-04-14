@@ -1,0 +1,8 @@
+confluent-kafka>=2.3.0
+
+[db]
+mongoengine>=0.29.1
+
+[dev]
+pytest
+ruff

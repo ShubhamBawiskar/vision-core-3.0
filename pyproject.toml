@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-core"
+version = "2.1.0"
+description = "Shared Kafka and logging library for Vision V2 microservices."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Proprietary"}
+
+dependencies = [
+    "confluent-kafka>=2.3.0",
+]
+
+[project.optional-dependencies]
+db = [
+    "mongoengine>=0.29.1",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
