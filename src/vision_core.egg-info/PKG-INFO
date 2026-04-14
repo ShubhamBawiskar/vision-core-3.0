@@ -1,13 +1,11 @@
 Metadata-Version: 2.4
 Name: vision-core
-Version: 2.1.0
+Version: 3.0.0
 Summary: Shared Kafka and logging library for Vision V2 microservices.
 License: Proprietary
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 Requires-Dist: confluent-kafka>=2.3.0
-Provides-Extra: db
-Requires-Dist: mongoengine>=0.29.1; extra == "db"
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
 Requires-Dist: ruff; extra == "dev"

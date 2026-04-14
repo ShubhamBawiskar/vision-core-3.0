@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vision-core"
-version = "2.1.0"
+version = "3.0.0"
 description = "Shared Kafka and logging library for Vision V2 microservices."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,9 +15,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-db = [
-    "mongoengine>=0.29.1",
-]
 dev = [
     "pytest",
     "ruff",

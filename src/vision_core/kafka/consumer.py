@@ -4,14 +4,13 @@ import queue
 import datetime
 import copy
 
-from vision_core.config import get_config
 from vision_core.utils import console_logger
 
 
 class KafkaConsumerHandler:
-    def __init__(self) -> None:
-        config = get_config()
-        self.config = {
+    def __init__(self, config) -> None:
+        self.app_config = config
+        self.kafka_config = {
             "bootstrap.servers": config.KAFKA_SERVERS,
             "security.protocol": config.KAFKA_SECURITY_PROTOCOL,
             "sasl.username": config.KAFKA_SASL_USERNAME,
@@ -24,7 +23,7 @@ class KafkaConsumerHandler:
             "heartbeat.interval.ms": 10000,  # 10 seconds
             "enable.auto.commit": False,
         }
-        self.consumer = Consumer(**self.config)
+        self.consumer = Consumer(**self.kafka_config)
         self.message_queue = queue.Queue(maxsize=1000)
 
     def tuple_to_dict(self, data):
@@ -40,8 +39,8 @@ class KafkaConsumerHandler:
         return result
 
     def consume_from_source(self, topic, partition, offset):
-        self.config["group.id"] = "consume_data"
-        consumer = Consumer(**self.config)
+        self.kafka_config["group.id"] = "consume_data"
+        consumer = Consumer(**self.kafka_config)
 
         partition = TopicPartition(
             topic=topic,
@@ -64,7 +63,7 @@ class KafkaConsumerHandler:
             return frame
 
     def consume_data(self, func) -> None:
-        config = get_config()
+        config = self.app_config
         partitions = []
         # Prime metadata
         self.consumer.list_topics(timeout=10)
@@ -111,7 +110,7 @@ class KafkaConsumerHandler:
                 del data
 
     def consume_events(self, func):
-        config = get_config()
+        config = self.app_config
         console_logger.debug(config.INTRA_COMM_TOPIC)
         _, high_offset = self.consumer.get_watermark_offsets(
             TopicPartition(config.INTRA_COMM_TOPIC, 0)

@@ -7,13 +7,12 @@ import datetime
 
 from vision_core.kafka.producer import KafkaProducerHandler
 from vision_core.utils import console_logger
-from vision_core.config import get_config
 
 
 class KafkaHandler(KafkaProducerHandler):
-    def __init__(self) -> None:
-        KafkaProducerHandler.__init__(self)
-        self.adminClient = AdminClient(self.config)
+    def __init__(self, config) -> None:
+        KafkaProducerHandler.__init__(self, config)
+        self.adminClient = AdminClient(self.producer_config)
 
     def produce_data(
         self,
@@ -57,8 +56,8 @@ class KafkaHandler(KafkaProducerHandler):
 
 
 class Connector(KafkaHandler):
-    def __init__(self):
-        KafkaHandler.__init__(self)
+    def __init__(self, config):
+        KafkaHandler.__init__(self, config)
         self.message_queue = queue.Queue()
         self.event_queue = queue.Queue()
 
@@ -95,7 +94,7 @@ class Connector(KafkaHandler):
                 console_logger.error(f"Unexpected error in {name} worker: {e}")
 
     def _kafka_consumer_worker(self):
-        config = get_config()
+        config = self.app_config
         console_logger.debug("Starting Kafka consumer thread")
 
         partitions = []

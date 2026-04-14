@@ -1,17 +1,15 @@
 from confluent_kafka import Producer
 import json
 
-from vision_core.config import get_config
 from vision_core.utils import console_logger
 from vision_core.kafka.consumer import KafkaConsumerHandler
 
 
 class KafkaProducerHandler(KafkaConsumerHandler):
-    def __init__(self) -> None:
-        KafkaConsumerHandler.__init__(self)
+    def __init__(self, config) -> None:
+        KafkaConsumerHandler.__init__(self, config)
 
-        config = get_config()
-        self.config = {
+        self.producer_config = {
             "bootstrap.servers": config.KAFKA_SERVERS,
             "security.protocol": config.KAFKA_SECURITY_PROTOCOL,
             "sasl.username": config.KAFKA_SASL_USERNAME,
@@ -26,7 +24,7 @@ class KafkaProducerHandler(KafkaConsumerHandler):
             "linger.ms": 5,  # Wait up to 5 ms for batching
         }
 
-        self.producer = Producer(**self.config)
+        self.producer = Producer(**self.producer_config)
 
     def produce_data(
         self,

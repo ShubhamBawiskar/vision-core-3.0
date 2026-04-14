@@ -7,8 +7,6 @@ src/vision_core.egg-info/SOURCES.txt
 src/vision_core.egg-info/dependency_links.txt
 src/vision_core.egg-info/requires.txt
 src/vision_core.egg-info/top_level.txt
-src/vision_core/config/__init__.py
-src/vision_core/config/settings.py
 src/vision_core/kafka/__init__.py
 src/vision_core/kafka/consumer.py
 src/vision_core/kafka/producer.py
